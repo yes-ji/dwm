@@ -1,0 +1,14 @@
+# compile thing
+*.o
+dwm
+dwm-*
+*,orig
+*.rej
+
+# local config
+config.h
+
+# system tmp/compiler
+*.swp
+*~
+.DS_Store
