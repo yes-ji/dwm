@@ -748,7 +748,7 @@ drawbar(Monitor *m)
 	drw_setscheme(drw, scheme[SchemeNorm]);
 	x = drw_text(drw, x, 0, w, bh, lrpad / 2, m->ltsymbol, 0);
 	*/
-	if ((w = m->ww - tw - x - blw) > bh) {
+	/*if ((w = m->ww - tw - x - blw) > bh) {
 		if (m->sel) {
 			drw_setscheme(drw, scheme[m == selmon ? SchemeSel : SchemeNorm]);
 			drw_text(drw, x, 0, w, bh, lrpad / 2, m->sel->name, 0);
@@ -758,7 +758,27 @@ drawbar(Monitor *m)
 			drw_setscheme(drw, scheme[SchemeNorm]);
 			drw_rect(drw, x, 0, w, bh, 1, 1);
 		}
+	}*/
+	int avail_w=m->ww-tw-blw-x;
+	if(avail_w>0){
+		drw_setscheme(drw,scheme[SchemeNorm]);
+		drw_rect(drw,x,0,avail_w,bh,1,0);
+
+		if(m->sel){
+			int text_w=TEXTW(m->sel->name)+lrpad;
+			int title_w=MIN(text_w,avail_w);
+
+			if(title_w>bh){
+				int title_x=x+(avail_w-title_w)/2;
+				drw_setscheme(drw,scheme[m==selmon?SchemeSel:SchemeNorm]);
+				drw_text(drw,title_x,0,title_w,bh,lrpad/2,m->sel->name,0);
+			}
+		}
+	}else if(!m->sel){
+		drw_setscheme(drw,scheme[SchemeNorm]);
+		drw_rect(drw,x,0,m->ww-tw-x-blw,bh,1,1);
 	}
+
 	drw_setscheme(drw,scheme[SchemeNorm]);
 	drw_text(drw,m->ww-blw,0,blw,bh,lrpad/2,m->ltsymbol,0);
 	drw_map(drw, m->barwin, 0, 0, m->ww, bh);
